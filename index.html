@@ -16,6 +16,8 @@
       --primary-hover: #1e293b;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
       --success: #059669;
     }
 
@@ -32,10 +34,7 @@
       line-height: 1.5;
     }
 
-    .app {
-      max-width: 940px;
-      margin: 0 auto;
-    }
+    .app { max-width: 940px; margin: 0 auto; }
 
     .top-bar {
       display: flex;
@@ -46,24 +45,10 @@
       flex-wrap: wrap;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
+    .brand h1 { margin: 0; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 3px 0 0; font-size: 0.86rem; color: var(--muted); }
 
-    .brand p {
-      margin: 3px 0 0;
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .badge-count {
       background: var(--accent-soft);
@@ -75,33 +60,27 @@
       border: 1px solid #dbeafe;
     }
 
-    .btn-dark {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 9px 14px;
-      font-size: 0.86rem;
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 0.85rem;
       font-weight: 600;
       border-radius: 10px;
+      border: 1px solid transparent;
       cursor: pointer;
-      transition: background 0.15s;
+      transition: all 0.15s ease;
     }
 
-    .btn-dark:hover { background: var(--primary-hover); }
-
-    .btn-ghost {
-      background: var(--surface);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      border-radius: 9px;
-      cursor: pointer;
-    }
-
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark { background: var(--primary); color: #fff; }
+    .btn-dark:hover:not(:disabled) { background: var(--primary-hover); }
+    .btn-ghost { background: var(--surface); color: var(--text); border-color: var(--border); }
     .btn-ghost:hover:not(:disabled) { background: var(--surface-subtle); }
-    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-sync { background: #ecfdf5; color: var(--success); border-color: #a7f3d0; }
+    .btn-sync:hover { background: #d1fae5; }
 
     .card {
       background: var(--surface);
@@ -111,32 +90,12 @@
       box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
     }
 
-    .controls {
-      margin-bottom: 14px;
-    }
-
-    .search-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
-
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      color: var(--muted);
-      pointer-events: none;
-      display: inline-flex;
-    }
-
-    .search-icon svg, .clear-btn svg, .copy-btn svg {
-      width: 16px;
-      height: 16px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 1.9;
-      stroke-linecap: round;
-      stroke-linejoin: round;
+    .controls { margin-bottom: 14px; }
+    .search-wrap { position: relative; display: flex; align-items: center; }
+    .search-icon { position: absolute; left: 12px; color: var(--muted); pointer-events: none; display: inline-flex; }
+    .search-icon svg, .clear-btn svg, .icon-btn svg {
+      width: 15px; height: 15px; stroke: currentColor; fill: none;
+      stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round;
     }
 
     input[type="text"] {
@@ -148,174 +107,67 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s;
     }
 
-    .search-input {
-      padding-left: 36px !important;
-      padding-right: 36px !important;
-    }
-
-    input[type="text"]:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
-    }
+    .search-input { padding-left: 36px !important; padding-right: 36px !important; }
+    input[type="text"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1); }
 
     .clear-btn {
-      position: absolute;
-      right: 8px;
-      width: 26px;
-      height: 26px;
-      padding: 0;
-      border: none;
-      border-radius: 7px;
-      background: transparent;
-      color: var(--muted);
-      cursor: pointer;
-      display: none;
-      align-items: center;
-      justify-content: center;
+      position: absolute; right: 8px; width: 26px; height: 26px; padding: 0;
+      border-radius: 7px; background: transparent; color: var(--muted); display: none;
     }
-
     .clear-btn.visible { display: inline-flex; }
-    .clear-btn:hover { background: var(--surface-subtle); color: var(--text); }
 
     .table-box { overflow-x: auto; }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
+    table { width: 100%; border-collapse: collapse; }
     th {
-      text-align: left;
-      font-size: 0.76rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface-subtle);
+      text-align: left; font-size: 0.76rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--muted); padding: 11px 12px;
+      border-bottom: 1px solid var(--border); background: var(--surface-subtle);
     }
-
-    th:first-child { border-top-left-radius: 8px; }
-    th:last-child { border-top-right-radius: 8px; }
-
-    td {
-      padding: 13px 12px;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.93rem;
-      vertical-align: middle;
-    }
-
+    th:last-child { text-align: right; }
+    td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.93rem; vertical-align: middle; }
+    td:last-child { text-align: right; white-space: nowrap; }
     tr:last-child td { border-bottom: none; }
     tbody tr:hover td { background: #fafcff; }
 
-    .indo-col { font-weight: 600; color: var(--text); width: 28%; }
-    .jp-col { width: 32%; }
-    .jp-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .indo-col { font-weight: 600; width: 26%; }
+    .jp-col { width: 30%; }
+    .jp-wrap { display: inline-flex; align-items: center; gap: 6px; }
     .jp-text { font-size: 1.02rem; font-weight: 500; color: var(--accent); }
     .ket-col { color: #475569; }
 
-    .copy-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 28px;
-      height: 28px;
-      padding: 0;
-      border-radius: 7px;
-      background: transparent;
-      color: var(--muted);
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.15s;
+    .icon-btn {
+      width: 30px; height: 30px; padding: 0; border-radius: 8px;
+      background: transparent; color: var(--muted);
     }
+    .icon-btn:hover { background: var(--accent-soft); color: var(--accent); }
+    .icon-btn.copied { background: #ecfdf5; color: var(--success); }
+    .icon-btn.del:hover { background: var(--danger-soft); color: var(--danger); }
 
-    .copy-btn:hover {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: #dbeafe;
-    }
-
-    .copy-btn.copied {
-      background: #ecfdf5;
-      color: var(--success);
-      border-color: #a7f3d0;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--muted);
-      font-size: 0.94rem;
-    }
+    .empty { text-align: center; padding: 40px 16px; color: var(--muted); }
 
     .pagination {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border);
     }
-
     .page-info { font-size: 0.82rem; color: var(--muted); }
     .page-btns { display: flex; gap: 8px; }
 
-    /* Modal Form Tambah */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.45);
-      backdrop-filter: blur(2px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px); display: none; align-items: center;
+      justify-content: center; padding: 16px; z-index: 50;
     }
-
     .modal-backdrop.open { display: flex; }
-
     .modal {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 460px;
-      padding: 20px;
-      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; width: 100%; max-width: 440px; padding: 20px;
     }
-
-    .modal h2 { margin: 0 0 6px; font-size: 1.15rem; }
-    .modal p.sub { margin: 0 0 16px; font-size: 0.83rem; color: var(--muted); }
-
+    .modal h2 { margin: 0 0 14px; font-size: 1.15rem; }
     .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
-
-    .json-preview {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      color: var(--text);
-      white-space: pre-wrap;
-      margin-top: 12px;
-      display: none;
-    }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 16px;
-    }
+    .modal-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -323,11 +175,12 @@
     <div class="top-bar">
       <div class="brand">
         <h1>Glosarium Indonesia – Jepang</h1>
-        <p>Kamus istilah dan kosakata kerja</p>
+        <p>Database mandiri berbasis GitHub (<code>data.json</code>)</p>
       </div>
       <div class="header-actions">
         <span class="badge-count" id="totalBadge">0 Istilah</span>
-        <button type="button" class="btn-dark" id="openModalBtn">+ Tambah Istilah</button>
+        <button type="button" class="btn-sync" id="exportBtn" title="Salin seluruh database untuk ditempel ke data.json GitHub">Salin JSON</button>
+        <button type="button" class="btn-dark" id="openAddBtn">+ Tambah</button>
       </div>
     </div>
 
@@ -338,7 +191,7 @@
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
           <input type="text" class="search-input" id="searchInput" placeholder="Cari istilah Indonesia, Jepang, atau keterangan..." />
-          <button type="button" class="clear-btn" id="clearSearch" title="Hapus pencarian">
+          <button type="button" class="clear-btn" id="clearSearch">
             <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
@@ -351,10 +204,11 @@
               <th>Indonesia</th>
               <th>Jepang</th>
               <th>Keterangan</th>
+              <th>Aksi</th>
             </tr>
           </thead>
           <tbody id="tableBody">
-            <tr><td colspan="3" class="empty">Memuat kosakata...</td></tr>
+            <tr><td colspan="4" class="empty">Memuat data...</td></tr>
           </tbody>
         </table>
       </div>
@@ -369,71 +223,98 @@
     </div>
   </div>
 
-  <!-- Modal Generator JSON -->
-  <div class="modal-backdrop" id="addModal">
+  <!-- Modal Tambah / Edit -->
+  <div class="modal-backdrop" id="formModal">
     <div class="modal">
-      <h2>Tambah Istilah Baru</h2>
-      <p class="sub">Isi kolom di bawah untuk pratinjau langsung & salin kode ke file <code>data.json</code> GitHub Anda.</p>
-      
+      <h2 id="modalTitle">Tambah Istilah</h2>
       <div class="field">
-        <label>Bahasa Indonesia</label>
-        <input type="text" id="inIndo" placeholder="Contoh: Keselamatan kerja" />
+        <label>Indonesia</label>
+        <input type="text" id="inIndo" placeholder="Masukkan istilah Indonesia" />
       </div>
       <div class="field">
-        <label>Bahasa Jepang</label>
-        <input type="text" id="inJp" placeholder="Contoh: 安全第一" />
+        <label>Jepang</label>
+        <input type="text" id="inJp" placeholder="Masukkan terjemahan Jepang" />
       </div>
       <div class="field">
         <label>Keterangan</label>
-        <input type="text" id="inKet" placeholder="Contoh: Slogan standar pabrik" />
+        <input type="text" id="inKet" placeholder="Catatan tambahan (opsional)" />
       </div>
-let allData = [];
-let filteredData = [];
-let currentPage = 1;
-const rowsPerPage = 15;
-const searchInput = document.getElementById('searchInput');
-const clearSearch = document.getElementById('clearSearch');
-const tableBody = document.getElementById('tableBody');
-const totalBadge = document.getElementById('totalBadge');
-const paginationBar = document.getElementById('paginationBar');
-const pageInfo = document.getElementById('pageInfo');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-async function loadDatabase() {
-try {
-const response = await fetch('./data.json?v=' + Date.now());
-if (!response.ok) throw new Error('Belum ada data.json');
-allData = await response.json();
-filteredData = [...allData];
-renderTable();
-} catch (error) {
-totalBadge.textContent = '0 Istilah';
-tableBody.innerHTML = <tr><td colspan="3" class="empty">File <code>data.json</code> belum ditemukan di repository. Silakan buat file <code>data.json</code> terlebih dahulu.</td></tr>;
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="closeModalBtn">Batal</button>
+        <button type="button" class="btn-dark" id="submitBtn">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'glosarium_jmp_data';
+    let allData = [];
+    let filteredData = [];
+    let currentPage = 1;
+    const rowsPerPage = 15;
+    let editIndex = null;
+
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const tableBody = document.getElementById('tableBody');
+    const totalBadge = document.getElementById('totalBadge');
+    const paginationBar = document.getElementById('paginationBar');
+    const pageInfo = document.getElementById('pageInfo');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+
+    async function initData() {
+      try {
+        const res = await fetch('./data.json?v=' + Date.now());
+        if (res.ok) {
+          const githubData = await res.json();
+          const localDraft = localStorage.getItem(STORAGE_KEY);
+          allData = localDraft ? JSON.parse(localDraft) : githubData;
+        } else {
+          allData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        }
+      } catch (e) {
+allData = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
 }
+applyFilter();
+}
+function saveLocal() {
+localStorage.setItem(STORAGE_KEY, JSON.stringify(allData));
 }
 function escapeHtml(text) {
 const div = document.createElement('div');
 div.textContent = text || '';
 return div.innerHTML;
 }
+function applyFilter() {
+const q = searchInput.value.toLowerCase().trim();
+clearSearch.classList.toggle('visible', q.length > 0);
+filteredData = allData.map((item, idx) => ({ ...item, _idx: idx })).filter(item =>
+String(item.indonesia).toLowerCase().includes(q) ||
+String(item.jepang).toLowerCase().includes(q) ||
+String(item.keterangan).toLowerCase().includes(q)
+);
+currentPage = 1;
+renderTable();
+}
 function renderTable() {
 const total = filteredData.length;
 totalBadge.textContent = ${total} Istilah;
 if (total === 0) {
-tableBody.innerHTML = <tr><td colspan="3" class="empty">Tidak ada kosakata yang cocok.</td></tr>;
+tableBody.innerHTML = <tr><td colspan="4" class="empty">Belum ada data atau tidak ditemukan. Klik <b>+ Tambah</b> untuk mengisi.</td></tr>;
 paginationBar.style.display = 'none';
 return;
 }
 const totalPages = Math.ceil(total / rowsPerPage);
 if (currentPage > totalPages) currentPage = totalPages;
 const start = (currentPage - 1) * rowsPerPage;
-const pageItems = filteredData.slice(start, start + rowsPerPage);
-tableBody.innerHTML = pageItems.map(item => `
+const items = filteredData.slice(start, start + rowsPerPage);
+tableBody.innerHTML = items.map(item => `
 ${escapeHtml(item.indonesia)}
 ${escapeHtml(item.keterangan)}`).join('');
 if (total > rowsPerPage) {
 paginationBar.style.display = 'flex';
-pageInfo.textContent = Menampilkan ${start + 1}–${Math.min(start + rowsPerPage, total)} dari ${total} data;
+pageInfo.textContent = Menampilkan ${start + 1}–${Math.min(start + rowsPerPage, total)} dari ${total};
 prevBtn.disabled = currentPage === 1;
 nextBtn.disabled = currentPage === totalPages;
 } else {
@@ -443,71 +324,60 @@ paginationBar.style.display = 'none';
 function copyText(btn, text) {
 navigator.clipboard.writeText(text).then(() => {
 btn.classList.add('copied');
-btn.innerHTML = <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>;
-setTimeout(() => {
-btn.classList.remove('copied');
-btn.innerHTML = <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>;
-}, 1200);
+setTimeout(() => btn.classList.remove('copied'), 1000);
 });
 }
-searchInput.addEventListener('input', () => {
-const q = searchInput.value.toLowerCase().trim();
-clearSearch.classList.toggle('visible', q.length > 0);
-filteredData = allData.filter(item =>
-(item.indonesia || '').toLowerCase().includes(q) ||
-(item.jepang || '').toLowerCase().includes(q) ||
-(item.keterangan || '').toLowerCase().includes(q)
-);
-currentPage = 1;
-renderTable();
-});
-clearSearch.addEventListener('click', () => {
-searchInput.value = '';
-clearSearch.classList.remove('visible');
-filteredData = [...allData];
-currentPage = 1;
-renderTable();
-});
-prevBtn.addEventListener('click', () => {
-if (currentPage > 1) { currentPage--; renderTable(); }
-});
-nextBtn.addEventListener('click', () => {
-const totalPages = Math.ceil(filteredData.length / rowsPerPage);
-if (currentPage < totalPages) { currentPage++; renderTable(); }
-});
-// Modal Logic
-const addModal = document.getElementById('addModal');
-const jsonPreview = document.getElementById('jsonPreview');
+const formModal = document.getElementById('formModal');
+const modalTitle = document.getElementById('modalTitle');
 const inIndo = document.getElementById('inIndo');
 const inJp = document.getElementById('inJp');
 const inKet = document.getElementById('inKet');
-document.getElementById('openModalBtn').addEventListener('click', () => {
-inIndo.value = '';
-inJp.value = '';
-inKet.value = '';
-jsonPreview.style.display = 'none';
-addModal.classList.add('open');
+document.getElementById('openAddBtn').addEventListener('click', () => {
+editIndex = null;
+modalTitle.textContent = 'Tambah Istilah Baru';
+inIndo.value = ''; inJp.value = ''; inKet.value = '';
+formModal.classList.add('open');
 inIndo.focus();
 });
-document.getElementById('closeModalBtn').addEventListener('click', () => {
-addModal.classList.remove('open');
-});
-document.getElementById('saveItemBtn').addEventListener('click', () => {
+window.openEdit = (idx) => {
+const item = allData[idx];
+if (!item) return;
+editIndex = idx;
+modalTitle.textContent = 'Edit Istilah';
+inIndo.value = item.indonesia;
+inJp.value = item.jepang;
+inKet.value = item.keterangan;
+formModal.classList.add('open');
+};
+document.getElementById('closeModalBtn').addEventListener('click', () => formModal.classList.remove('open'));
+document.getElementById('submitBtn').addEventListener('click', () => {
 const indonesia = inIndo.value.trim();
 const jepang = inJp.value.trim();
 const keterangan = inKet.value.trim();
-if (!indonesia || !jepang) {
-alert('Kolom Indonesia dan Jepang wajib diisi.');
-return;
+if (!indonesia || !jepang) return alert('Kolom Indonesia dan Jepang wajib diisi.');
+if (editIndex !== null) {
+allData[editIndex] = { indonesia, jepang, keterangan };
+} else {
+allData.unshift({ indonesia, jepang, keterangan });
 }
-const newObj = { indonesia, jepang, keterangan };
-allData.unshift(newObj);
-filteredData = [...allData];
-currentPage = 1;
-renderTable();
-const snippet = ',\n' + JSON.stringify(newObj, null, 2);
-navigator.clipboard.writeText(snippet).catch(() => {});
-jsonPreview.style.display = 'block';
-jsonPreview.textContent = 'Tersalin ke clipboard! Tempel kode ini sebelum tanda ] paling bawah di file data.json GitHub Anda:\n' + snippet;
+saveLocal();
+formModal.classList.remove('open');
+applyFilter();
 });
-loadDatabase();
+window.deleteItem = (idx) => {
+if (!confirm('Hapus istilah ini?')) return;
+allData.splice(idx, 1);
+saveLocal();
+applyFilter();
+};
+document.getElementById('exportBtn').addEventListener('click', () => {
+const jsonText = JSON.stringify(allData, null, 2);
+navigator.clipboard.writeText(jsonText).then(() => {
+alert('Seluruh data berhasil disalin! Buka file data.json di GitHub Anda, hapus isinya, lalu Paste & Commit agar tersimpan permanen untuk semua pengunjung.');
+});
+});
+searchInput.addEventListener('input', applyFilter);
+clearSearch.addEventListener('click', () => { searchInput.value = ''; applyFilter(); });
+prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderTable(); } });
+nextBtn.addEventListener('click', () => { if (currentPage < Math.ceil(filteredData.length / rowsPerPage)) { currentPage++; renderTable(); } });
+initData();
