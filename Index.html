@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-subtle: #f9fafb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #111827;
+      --primary-hover: #1e293b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-hover: #b91c1c;
+      --danger-soft: #fef2f2;
+      --success: #059669;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .app {
+      max-width: 940px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input[type="text"]::placeholder {
+      color: #94a3b8;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.1);
+    }
+
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-dark:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-subtle);
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger-solid:hover:not(:disabled) {
+      background: var(--danger-hover);
+    }
+
+    .action-group {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 4px;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+    }
+
+    .icon-btn svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .btn-copy:hover:not(:disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #dbeafe;
+    }
+
+    .btn-copy.copied {
+      background: #ecfdf5;
+      color: var(--success);
+      border-color: #a7f3d0;
+    }
+
+    .btn-edit:hover:not(:disabled) {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: #dbeafe;
+    }
+
+    .btn-trash:hover:not(:disabled) {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      width: 16px;
+      height: 16px;
+      color: var(--muted);
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-icon svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .search-input {
+      padding-left: 36px !important;
+      padding-right: 36px !important;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 6px;
+      width: 26px;
+      height: 26px;
+      padding: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--muted);
+      display: none;
+    }
+
+    .clear-search-btn.visible {
+      display: inline-flex;
+    }
+
+    .clear-search-btn:hover:not(:disabled) {
+      background: var(--surface-subtle);
+      color: var(--text);
+    }
+
+    .clear-search-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .toast {
+      font-weight: 500;
+    }
+    .toast.ok { color: var(--success); }
+    .toast.err { color: var(--danger); }
+
+    .table-box {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    th:first-child { border-top-left-radius: 8px; }
+    th:last-child { border-top-right-radius: 8px; text-align: right; }
+
+    td {
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      vertical-align: middle;
+    }
+
+    td:last-child {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover td {
+      background: #fafcff;
+    }
+
+    .indo-col {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .jp-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .jp-col {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--accent);
+      user-select: text;
+    }
+
+    .ket-col {
+      color: #475569;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 44px 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .empty-quote {
+      max-width: 540px;
+      margin: 0 auto;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .empty-sub {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Pagination */
+    .pagination {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .page-info {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .page-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Modal Box */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.42);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+      animation: modalIn 0.14s ease-out;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .modal-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .modal-icon.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .modal-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.9;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .modal-desc {
+      margin: 0 0 18px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .modal-target {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="top-bar">
+      <div class="brand">
+        <h1>Glossary ID – JP</h1>
+        <p>Sheet: Glossary/Kamus • Sinkron 2 arah</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-ghost" id="syncBtn" onclick="loadData(true)">
+          ↻ Sync
+        </button>
+        <button type="button" class="btn-dark" id="openAddBtn" onclick="openFormModal('add')">
+          + Tambah
+        </button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <div class="search-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input type="text" id="searchInput" class="search-input" placeholder="Ketik kata Indonesia, Jepang, atau keterangan..." oninput="handleSearchInput()">
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" title="Reset pencarian" aria-label="Reset pencarian" onclick="resetSearch()">
+            <svg viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="meta">
+          <span id="countText">Memuat...</span>
+          <span id="toast" class="toast"></span>
+        </div>
+      </div>
+
+      <div class="table-box" id="tableContainer">
+        <div class="empty">Mengambil data dari Glossary/Kamus...</div>
+      </div>
+
+      <div class="pagination" id="paginationBar" style="display: none;">
+        <span class="page-info" id="pageInfo"></span>
+        <div class="page-btns">
+          <button type="button" class="btn-ghost" id="prevPageBtn" onclick="changePage(-1)">← Sebelumnya</button>
+          <button type="button" class="btn-ghost" id="nextPageBtn" onclick="changePage(1)">Berikutnya →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Form Modal (Tambah / Edit) -->
+  <div class="modal-backdrop" id="formModal" onclick="handleFormBackdropClick(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="formModalTitle">
+      <div class="modal-header">
+        <div class="modal-icon" id="formModalIcon">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+        </div>
+        <h2 class="modal-title" id="formModalTitle">Tambah Data</h2>
+      </div>
+      <form onsubmit="handleFormSubmit(event)">
+        <div class="field-group">
+          <div class="field">
+            <label for="indoInput">Bahasa Indonesia</label>
+            <input type="text" id="indoInput" placeholder="Contoh: Janji temu" required>
+          </div>
+          <div class="field">
+            <label for="jpnInput">Bahasa Jepang (日本語)</label>
+            <input type="text" id="jpnInput" placeholder="Contoh: 約束" required>
+          </div>
+          <div class="field">
+            <label for="ketInput">Keterangan (opsional)</label>
+            <input type="text" id="ketInput" placeholder="Catatan atau konteks penggunaan">
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-ghost" id="cancelFormBtn" onclick="closeFormModal()">Batal</button>
+          <button type="submit" class="btn-dark" id="submitFormBtn">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-backdrop" id="confirmModal" onclick="handleDeleteBackdropClick(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+      <div class="modal-header">
+        <div class="modal-icon danger">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 6h18"></path>
+            <path d="M8 6V4h8v2"></path>
+            <path d="M19 6l-1 14H6L5 6"></path>
+            <path d="M10 11v6"></path>
+            <path d="M14 11v6"></path>
+          </svg>
+        </div>
+        <h2 class="modal-title" id="deleteModalTitle">Hapus data?</h2>
+      </div>
+      <p class="modal-desc">
+        Item <span class="modal-target" id="modalTargetText"></span> akan dihapus permanen dari sheet <strong>Glossary/Kamus</strong>.
+      </p>
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="cancelDeleteBtn" onclick="closeDeleteModal()">Batal</button>
+        <button type="button" class="btn-danger-solid" id="confirmDeleteBtn" onclick="confirmDelete()">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PAGE_SIZE = 30;
+
+    const RANDOM_PROMPTS = [
+      'Silahkan ketik di kolom pencarian. Jangan cari gaji besar di Jabung ga ada.',
+      'Ketik kata yang mau dicari dulu. Kalau nyari yang pasti-pasti aja, mending cek jadwal mensetsu.',
+      'Silahkan mulai mengetik di pencarian. WiFi di sini kadang lebih misterius dari kanji N2.',
+      'Ketik istilah Indonesia atau Jepang di atas. Data baru nongol kalau sudah dicari.',
+      'Silahkan ketik kata kunci dulu. Printer macet bukan alasan lupa hafalan kosakata.',
+      'Ketik di kolom pencarian untuk munculin hasil. Maksimal 30 baris sekali jalan biar enteng.',
+      'Silahkan cari istilahnya di atas. Kalau belum ada, tinggal klik + Tambah saja.',
+      'Ketik sesuatu di kolom cari dulu. Nyari jodoh susah, nyari istilah di sini tinggal ketik.',
+      'Silahkan ketik kata yang dicari. Ingat: yang penting konsisten latihan, bukan cuma buka tab.',
+      'Ketik di kolom pencarian untuk mulai. Sinkron langsung ke sheet Glossary/Kamus.'
+    ];
+
+    let items = [];
+    let currentPage = 1;
+    let activePrompt = RANDOM_PROMPTS[Math.floor(Math.random() * RANDOM_PROMPTS.length)];
+    let formMode = 'add';
+    let editingRowIndex = null;
+    let pendingDelete = null;
+
+    const COPY_ICON = `
+      <svg viewBox="0 0 24 24">
+        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+      </svg>
+    `;
+
+    const CHECK_ICON = `
+      <svg viewBox="0 0 24 24">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    `;
+
+    const PENCIL_ICON = `
+      <svg viewBox="0 0 24 24">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
+    `;
+
+    const PLUS_ICON = `
+      <svg viewBox="0 0 24 24">
+        <path d="M12 5v14"></path>
+        <path d="M5 12h14"></path>
+      </svg>
+    `;
+
+    const TRASH_ICON = `
+      <svg viewBox="0 0 24 24">
+        <path d="M3 6h18"></path>
+        <path d="M8 6V4h8v2"></path>
+        <path d="M19 6l-1 14H6L5 6"></path>
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+      </svg>
+    `;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      syncClearSearchButton();
+      loadData(false);
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeFormModal();
+        closeDeleteModal();
+      }
+    });
+
+    function syncClearSearchButton() {
+      const inputEl = document.getElementById('searchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (!inputEl || !clearBtn) return;
+      clearBtn.classList.toggle('visible', inputEl.value.length > 0);
+    }
+
+    function resetSearch() {
+      const inputEl = document.getElementById('searchInput');
+      inputEl.value = '';
+      currentPage = 1;
+      syncClearSearchButton();
+      pickRandomPrompt();
+      renderTable();
+      inputEl.focus();
+    }
+
+    function pickRandomPrompt() {
+      if (RANDOM_PROMPTS.length <= 1) return RANDOM_PROMPTS[0];
+      let next = RANDOM_PROMPTS[Math.floor(Math.random() * RANDOM_PROMPTS.length)];
+      if (next === activePrompt) {
+        const idx = RANDOM_PROMPTS.indexOf(next);
+        next = RANDOM_PROMPTS[(idx + 1) % RANDOM_PROMPTS.length];
+      }
+      activePrompt = next;
+      return activePrompt;
+    }
+
+    function showToast(msg, type = 'ok') {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.className = `toast ${type}`;
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        el.textContent = '';
+      }, 2500);
+    }
+
+    function loadData(isManual = false) {
+      const syncBtn = document.getElementById('syncBtn');
+      syncBtn.disabled = true;
+      if (isManual) showToast('Menyinkronkan...', 'ok');
+
+      google.script.run
+        .withSuccessHandler(data => {
+          items = Array.isArray(data) ? data : [];
+          syncBtn.disabled = false;
+          if (!document.getElementById('searchInput').value.trim()) {
+            pickRandomPrompt();
+          }
+          renderTable();
+          if (isManual) showToast('Tersinkronisasi', 'ok');
+        })
+        .withFailureHandler(err => {
+          syncBtn.disabled = false;
+          showToast(err.message || 'Gagal memuat', 'err');
+        })
+        .getGlossaryData();
+    }
+
+    function handleSearchInput() {
+      currentPage = 1;
+      syncClearSearchButton();
+      if (!document.getElementById('searchInput').value.trim()) {
+        pickRandomPrompt();
+      }
+      renderTable();
+    }
+
+    function changePage(delta) {
+      currentPage += delta;
+      renderTable();
+    }
+
+    function openFormModal(mode, rowIndex = null) {
+      formMode = mode;
+      editingRowIndex = null;
+
+      const titleEl  = document.getElementById('formModalTitle');
+      const iconEl   = document.getElementById('formModalIcon');
+      const indoEl   = document.getElementById('indoInput');
+      const jpnEl    = document.getElementById('jpnInput');
+      const ketEl    = document.getElementById('ketInput');
+      const submitEl = document.getElementById('submitFormBtn');
+      const cancelEl = document.getElementById('cancelFormBtn');
+
+      submitEl.disabled = false;
+      cancelEl.disabled = false;
+
+      if (mode === 'edit') {
+        const target = items.find(d => d.rowIndex === Number(rowIndex));
+        if (!target) {
+          showToast('Data tidak ditemukan', 'err');
+          return;
+        }
+        editingRowIndex = target.rowIndex;
+        titleEl.textContent = 'Edit Data';
+        iconEl.innerHTML = PENCIL_ICON;
+        submitEl.textContent = 'Simpan Perubahan';
+        indoEl.value = target.indonesia;
+        jpnEl.value  = target.jepang;
+        ketEl.value  = target.keterangan;
+      } else {
+        titleEl.textContent = 'Tambah Data';
+        iconEl.innerHTML = PLUS_ICON;
+        submitEl.textContent = 'Simpan';
+        indoEl.value = '';
+        jpnEl.value  = '';
+        ketEl.value  = '';
+      }
+
+      document.getElementById('formModal').classList.add('open');
+      setTimeout(() => indoEl.focus(), 40);
+    }
+
+    function closeFormModal() {
+      if (document.getElementById('submitFormBtn').disabled) return;
+      document.getElementById('formModal').classList.remove('open');
+    }
+
+    function handleFormBackdropClick(e) {
+      if (e.target.id === 'formModal') closeFormModal();
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const indoEl   = document.getElementById('indoInput');
+      const jpnEl    = document.getElementById('jpnInput');
+      const ketEl    = document.getElementById('ketInput');
+      const submitEl = document.getElementById('submitFormBtn');
+      const cancelEl = document.getElementById('cancelFormBtn');
+
+      const indo = indoEl.value.trim();
+      const jpn  = jpnEl.value.trim();
+      const ket  = ketEl.value.trim();
+
+      if (!indo || !jpn) {
+        showToast('Indonesia & Jepang wajib diisi', 'err');
+        return;
+      }
+
+      submitEl.disabled = true;
+      cancelEl.disabled = true;
+
+      const onDone = (res, defaultMsg) => {
+        items = res.data || [];
+        submitEl.disabled = false;
+        cancelEl.disabled = false;
+        document.getElementById('formModal').classList.remove('open');
+        renderTable();
+        showToast(res.message || defaultMsg, 'ok');
+      };
+
+      const onErr = (err, fallbackMsg) => {
+        submitEl.disabled = false;
+        cancelEl.disabled = false;
+        showToast((err && err.message) || fallbackMsg, 'err');
+      };
+
+      if (formMode === 'edit' && editingRowIndex !== null) {
+        google.script.run
+          .withSuccessHandler(res => onDone(res, 'Diperbarui'))
+          .withFailureHandler(err => onErr(err, 'Gagal memperbarui'))
+          .updateGlossaryItem({
+            rowIndex: editingRowIndex,
+            indonesia: indo,
+            jepang: jpn,
+            keterangan: ket
+          });
+      } else {
+        google.script.run
+          .withSuccessHandler(res => onDone(res, 'Ditambahkan'))
+          .withFailureHandler(err => onErr(err, 'Gagal menambah'))
+          .addGlossaryItem({
+            indonesia: indo,
+            jepang: jpn,
+            keterangan: ket
+          });
+      }
+    }
+
+    function openDeleteModal(rowIndex, label) {
+      pendingDelete = { rowIndex, label };
+      document.getElementById('modalTargetText').textContent = `"${label}"`;
+      document.getElementById('confirmDeleteBtn').disabled = false;
+      document.getElementById('cancelDeleteBtn').disabled = false;
+      document.getElementById('confirmModal').classList.add('open');
+    }
+
+    function closeDeleteModal() {
+      if (document.getElementById('confirmDeleteBtn').disabled) return;
+      pendingDelete = null;
+      document.getElementById('confirmModal').classList.remove('open');
+    }
+
+    function handleDeleteBackdropClick(e) {
+      if (e.target.id === 'confirmModal') closeDeleteModal();
+    }
+
+    function confirmDelete() {
+      if (!pendingDelete) return;
+      const { rowIndex } = pendingDelete;
+      const confirmBtn = document.getElementById('confirmDeleteBtn');
+      const cancelBtn  = document.getElementById('cancelDeleteBtn');
+
+      confirmBtn.disabled = true;
+      cancelBtn.disabled = true;
+
+      google.script.run
+        .withSuccessHandler(res => {
+          items = res.data || [];
+          confirmBtn.disabled = false;
+          cancelBtn.disabled = false;
+          pendingDelete = null;
+          document.getElementById('confirmModal').classList.remove('open');
+          renderTable();
+          showToast('Dihapus', 'ok');
+        })
+        .withFailureHandler(err => {
+          confirmBtn.disabled = false;
+          cancelBtn.disabled = false;
+          showToast((err && err.message) || 'Gagal menghapus', 'err');
+        })
+        .deleteGlossaryItem(rowIndex);
+    }
+
+    function copyPlainText(text, btnEl) {
+      const plain = String(text ?? '');
+      if (!plain) return;
+
+      const onSuccess = () => {
+        showToast('Teks Jepang disalin', 'ok');
+        if (!btnEl) return;
+        btnEl.classList.add('copied');
+        btnEl.innerHTML = CHECK_ICON;
+        clearTimeout(btnEl._copyTimer);
+        btnEl._copyTimer = setTimeout(() => {
+          btnEl.classList.remove('copied');
+          btnEl.innerHTML = COPY_ICON;
+        }, 1400);
+      };
+
+      const fallbackCopy = () => {
+        const ta = document.createElement('textarea');
+        ta.value = plain;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        try {
+          document.execCommand('copy');
+          onSuccess();
+        } catch (err) {
+          showToast('Gagal menyalin teks', 'err');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(plain).then(onSuccess).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const container = document.getElementById('tableContainer');
+      const paginationBar = document.getElementById('paginationBar');
+      const countText = document.getElementById('countText');
+
+      syncClearSearchButton();
+
+      if (!q) {
+        countText.textContent = `Total ${items.length} data (ketik untuk mencari)`;
+        paginationBar.style.display = 'none';
+        container.innerHTML = `
+          <div class="empty">
+            <div class="empty-quote">${esc(activePrompt)}</div>
+            <div class="empty-sub">Hasil pencarian ditampilkan maks. ${PAGE_SIZE} data per halaman.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const filtered = items.filter(d =>
+        d.indonesia.toLowerCase().includes(q) ||
+        d.jepang.toLowerCase().includes(q) ||
+        d.keterangan.toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        countText.textContent = `0 hasil dari ${items.length} data`;
+        paginationBar.style.display = 'none';
+        container.innerHTML = '<div class="empty">Data tidak ditemukan.</div>';
+        return;
+      }
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+      if (currentPage < 1) currentPage = 1;
+
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const endIdx = Math.min(startIdx + PAGE_SIZE, filtered.length);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
+      countText.textContent = `Menampilkan ${startIdx + 1}–${endIdx} dari ${filtered.length} hasil`;
+
+      let html = `
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 25%;">Indonesia</th>
+              <th style="width: 28%;">Jepang</th>
+              <th style="width: 35%;">Keterangan</th>
+              <th style="width: 12%;">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+      `;
+
+      pageItems.forEach(d => {
+        const label = d.indonesia || d.jepang || `Baris ${d.rowIndex}`;
+        const copyBtnHtml = d.jepang
+          ? `<button type="button" class="icon-btn btn-copy" title="Salin teks Jepang (plain text)" aria-label="Salin teks Jepang" onclick="copyPlainText('${escJs(d.jepang)}', this)">${COPY_ICON}</button>`
+          : '';
+
+        html += `
+          <tr>
+            <td class="indo-col">${esc(d.indonesia)}</td>
+            <td>
+              <div class="jp-wrap">
+                <span class="jp-col">${esc(d.jepang)}</span>
+                ${copyBtnHtml}
+              </div>
+            </td>
+            <td class="ket-col">${esc(d.keterangan)}</td>
+            <td>
+              <div class="action-group">
+                <button type="button" class="icon-btn btn-edit" title="Edit" aria-label="Edit" onclick="openFormModal('edit', ${d.rowIndex})">
+                  ${PENCIL_ICON}
+                </button>
+                <button type="button" class="icon-btn btn-trash" title="Hapus" aria-label="Hapus" onclick="openDeleteModal(${d.rowIndex}, '${escJs(label)}')">
+                  ${TRASH_ICON}
+                </button>
+              </div>
+            </td>
+          </tr>
+        `;
+      });
+
+      html += '</tbody></table>';
+      container.innerHTML = html;
+
+      paginationBar.style.display = 'flex';
+      document.getElementById('pageInfo').textContent = `Halaman ${currentPage} dari ${totalPages}`;
+      document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+      document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
+    }
+
+    function esc(s) {
+      const div = document.createElement('div');
+      div.textContent = s;
+      return div.innerHTML;
+    }
+
+    function escJs(s) {
+      return String(s)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/\r/g, '\\r')
+        .replace(/\n/g, '\\n');
+    }
+  </script>
+</body>
+</html>
