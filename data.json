@@ -1,124 +1,18 @@
-let allData = [];
-let filteredData = [];
-let currentPage = 1;
-const rowsPerPage = 15;
-const searchInput = document.getElementById('searchInput');
-const clearSearch = document.getElementById('clearSearch');
-const tableBody = document.getElementById('tableBody');
-const totalBadge = document.getElementById('totalBadge');
-const paginationBar = document.getElementById('paginationBar');
-const pageInfo = document.getElementById('pageInfo');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-async function loadDatabase() {
-try {
-const response = await fetch('./data.json?v=' + Date.now());
-if (!response.ok) throw new Error('Belum ada data.json');
-allData = await response.json();
-filteredData = [...allData];
-renderTable();
-} catch (error) {
-totalBadge.textContent = '0 Istilah';
-tableBody.innerHTML = <tr><td colspan="3" class="empty">File <code>data.json</code> belum ditemukan di repository. Silakan buat file <code>data.json</code> terlebih dahulu.</td></tr>;
-}
-}
-function escapeHtml(text) {
-const div = document.createElement('div');
-div.textContent = text || '';
-return div.innerHTML;
-}
-function renderTable() {
-const total = filteredData.length;
-totalBadge.textContent = ${total} Istilah;
-if (total === 0) {
-tableBody.innerHTML = <tr><td colspan="3" class="empty">Tidak ada kosakata yang cocok.</td></tr>;
-paginationBar.style.display = 'none';
-return;
-}
-const totalPages = Math.ceil(total / rowsPerPage);
-if (currentPage > totalPages) currentPage = totalPages;
-const start = (currentPage - 1) * rowsPerPage;
-const pageItems = filteredData.slice(start, start + rowsPerPage);
-tableBody.innerHTML = pageItems.map(item => `
-${escapeHtml(item.indonesia)}
-${escapeHtml(item.keterangan)}`).join('');
-if (total > rowsPerPage) {
-paginationBar.style.display = 'flex';
-pageInfo.textContent = Menampilkan ${start + 1}–${Math.min(start + rowsPerPage, total)} dari ${total} data;
-prevBtn.disabled = currentPage === 1;
-nextBtn.disabled = currentPage === totalPages;
-} else {
-paginationBar.style.display = 'none';
-}
-}
-function copyText(btn, text) {
-navigator.clipboard.writeText(text).then(() => {
-btn.classList.add('copied');
-btn.innerHTML = <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>;
-setTimeout(() => {
-btn.classList.remove('copied');
-btn.innerHTML = <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>;
-}, 1200);
-});
-}
-searchInput.addEventListener('input', () => {
-const q = searchInput.value.toLowerCase().trim();
-clearSearch.classList.toggle('visible', q.length > 0);
-filteredData = allData.filter(item =>
-(item.indonesia || '').toLowerCase().includes(q) ||
-(item.jepang || '').toLowerCase().includes(q) ||
-(item.keterangan || '').toLowerCase().includes(q)
-);
-currentPage = 1;
-renderTable();
-});
-clearSearch.addEventListener('click', () => {
-searchInput.value = '';
-clearSearch.classList.remove('visible');
-filteredData = [...allData];
-currentPage = 1;
-renderTable();
-});
-prevBtn.addEventListener('click', () => {
-if (currentPage > 1) { currentPage--; renderTable(); }
-});
-nextBtn.addEventListener('click', () => {
-const totalPages = Math.ceil(filteredData.length / rowsPerPage);
-if (currentPage < totalPages) { currentPage++; renderTable(); }
-});
-// Modal Logic
-const addModal = document.getElementById('addModal');
-const jsonPreview = document.getElementById('jsonPreview');
-const inIndo = document.getElementById('inIndo');
-const inJp = document.getElementById('inJp');
-const inKet = document.getElementById('inKet');
-document.getElementById('openModalBtn').addEventListener('click', () => {
-inIndo.value = '';
-inJp.value = '';
-inKet.value = '';
-jsonPreview.style.display = 'none';
-addModal.classList.add('open');
-inIndo.focus();
-});
-document.getElementById('closeModalBtn').addEventListener('click', () => {
-addModal.classList.remove('open');
-});
-document.getElementById('saveItemBtn').addEventListener('click', () => {
-const indonesia = inIndo.value.trim();
-const jepang = inJp.value.trim();
-const keterangan = inKet.value.trim();
-if (!indonesia || !jepang) {
-alert('Kolom Indonesia dan Jepang wajib diisi.');
-return;
-}
-const newObj = { indonesia, jepang, keterangan };
-allData.unshift(newObj);
-filteredData = [...allData];
-currentPage = 1;
-renderTable();
-const snippet = ',\n' + JSON.stringify(newObj, null, 2);
-navigator.clipboard.writeText(snippet).catch(() => {});
-jsonPreview.style.display = 'block';
-jsonPreview.textContent = 'Tersalin ke clipboard! Tempel kode ini sebelum tanda ] paling bawah di file data.json GitHub Anda:\n' + snippet;
-});
-loadDatabase();
+```json
+[
+  {
+    "indonesia": "Selamat pagi",
+    "jepang": "おはようございます",
+    "keterangan": "Sapaan formal di pagi hari"
+  },
+  {
+    "indonesia": "Terima kasih",
+    "jepang": "ありがとうございます",
+    "keterangan": "Ungkapan terima kasih sopan"
+  },
+  {
+    "indonesia": "Pengolahan makanan",
+    "jepang": "食品加工",
+    "keterangan": "Sektor manufaktur makanan"
+  }
+]
