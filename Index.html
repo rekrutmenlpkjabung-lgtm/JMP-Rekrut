@@ -12,6 +12,8 @@
       --text: #0f172a;
       --muted: #64748b;
       --border: #e2e8f0;
+      --primary: #111827;
+      --primary-hover: #1e293b;
       --accent: #1d4ed8;
       --accent-soft: #eff6ff;
       --success: #059669;
@@ -57,15 +59,49 @@
       color: var(--muted);
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
     .badge-count {
       background: var(--accent-soft);
       color: var(--accent);
       font-size: 0.82rem;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid #dbeafe;
     }
+
+    .btn-dark {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-dark:hover { background: var(--primary-hover); }
+
+    .btn-ghost {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-subtle); }
+    .btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; }
 
     .card {
       background: var(--surface);
@@ -76,17 +112,10 @@
     }
 
     .controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
       margin-bottom: 14px;
-      flex-wrap: wrap;
     }
 
     .search-wrap {
-      flex: 1;
-      min-width: 240px;
       position: relative;
       display: flex;
       align-items: center;
@@ -112,7 +141,7 @@
 
     input[type="text"] {
       width: 100%;
-      padding: 10px 36px;
+      padding: 10px 12px;
       font-size: 0.92rem;
       color: var(--text);
       background: var(--surface);
@@ -120,6 +149,11 @@
       border-radius: 10px;
       outline: none;
       transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .search-input {
+      padding-left: 36px !important;
+      padding-right: 36px !important;
     }
 
     input[type="text"]:focus {
@@ -178,31 +212,11 @@
     tr:last-child td { border-bottom: none; }
     tbody tr:hover td { background: #fafcff; }
 
-    .indo-col {
-      font-weight: 600;
-      color: var(--text);
-      width: 28%;
-    }
-
-    .jp-col {
-      width: 32%;
-    }
-
-    .jp-wrap {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .jp-text {
-      font-size: 1.02rem;
-      font-weight: 500;
-      color: var(--accent);
-    }
-
-    .ket-col {
-      color: #475569;
-    }
+    .indo-col { font-weight: 600; color: var(--text); width: 28%; }
+    .jp-col { width: 32%; }
+    .jp-wrap { display: inline-flex; align-items: center; gap: 8px; }
+    .jp-text { font-size: 1.02rem; font-weight: 500; color: var(--accent); }
+    .ket-col { color: #475569; }
 
     .copy-btn {
       display: inline-flex;
@@ -249,29 +263,59 @@
       flex-wrap: wrap;
     }
 
-    .page-info {
-      font-size: 0.82rem;
-      color: var(--muted);
+    .page-info { font-size: 0.82rem; color: var(--muted); }
+    .page-btns { display: flex; gap: 8px; }
+
+    /* Modal Form Tambah */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
 
-    .page-btns {
-      display: flex;
-      gap: 8px;
-    }
+    .modal-backdrop.open { display: flex; }
 
-    .btn-page {
-      padding: 7px 13px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      border-radius: 9px;
+    .modal {
       background: var(--surface);
-      color: var(--text);
       border: 1px solid var(--border);
-      cursor: pointer;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 460px;
+      padding: 20px;
+      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.12);
     }
 
-    .btn-page:hover:not(:disabled) { background: var(--surface-subtle); }
-    .btn-page:disabled { opacity: 0.45; cursor: not-allowed; }
+    .modal h2 { margin: 0 0 6px; font-size: 1.15rem; }
+    .modal p.sub { margin: 0 0 16px; font-size: 0.83rem; color: var(--muted); }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; }
+
+    .json-preview {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--text);
+      white-space: pre-wrap;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
   </style>
 </head>
 <body>
@@ -279,9 +323,12 @@
     <div class="top-bar">
       <div class="brand">
         <h1>Glosarium Indonesia – Jepang</h1>
-        <p>Kamus istilah dan kosakata praktis</p>
+        <p>Kamus istilah dan kosakata kerja</p>
       </div>
-      <div class="badge-count" id="totalBadge">Memuat data...</div>
+      <div class="header-actions">
+        <span class="badge-count" id="totalBadge">0 Istilah</span>
+        <button type="button" class="btn-dark" id="openModalBtn">+ Tambah Istilah</button>
+      </div>
     </div>
 
     <div class="card">
@@ -290,7 +337,7 @@
           <span class="search-icon">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           </span>
-          <input type="text" id="searchInput" placeholder="Cari istilah Indonesia, Jepang, atau keterangan..." />
+          <input type="text" class="search-input" id="searchInput" placeholder="Cari istilah Indonesia, Jepang, atau keterangan..." />
           <button type="button" class="clear-btn" id="clearSearch" title="Hapus pencarian">
             <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
@@ -315,69 +362,29 @@
       <div class="pagination" id="paginationBar" style="display:none;">
         <span class="page-info" id="pageInfo"></span>
         <div class="page-btns">
-          <button type="button" class="btn-page" id="prevBtn">Sebelumnya</button>
-          <button type="button" class="btn-page" id="nextBtn">Berikutnya</button>
+          <button type="button" class="btn-ghost" id="prevBtn">Sebelumnya</button>
+          <button type="button" class="btn-ghost" id="nextBtn">Berikutnya</button>
         </div>
       </div>
     </div>
   </div>
 
-  <script>
-    let allData = [];
-    let filteredData = [];
-    let currentPage = 1;
-    const rowsPerPage = 15;
+  <!-- Modal Generator JSON -->
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <h2>Tambah Istilah Baru</h2>
+      <p class="sub">Isi kolom di bawah untuk pratinjau langsung & salin kode ke file <code>data.json</code> GitHub Anda.</p>
+      
+      <div class="field">
+        <label>Bahasa Indonesia</label>
+        <input type="text" id="inIndo" placeholder="Contoh: Keselamatan kerja" />
+      </div>
+      <div class="field">
+        <label>Bahasa Jepang</label>
+        <input type="text" id="inJp" placeholder="Contoh: 安全第一" />
+      </div>
+      <div class="field">
+        <label>Keterangan</label>
+        <input type="text" id="inKet" placeholder="Contoh: Slogan standar pabrik" />
+      </div>
 
-    const searchInput = document.getElementById('searchInput');
-    const clearSearch = document.getElementById('clearSearch');
-    const tableBody = document.getElementById('tableBody');
-    const totalBadge = document.getElementById('totalBadge');
-    const paginationBar = document.getElementById('paginationBar');
-    const pageInfo = document.getElementById('pageInfo');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-
-    async function loadDatabase() {
-      try {
-        const response = await fetch('./data.json?v=' + Date.now());
-        if (!response.ok) throw new Error('File data.json belum ditemukan');
-        allData = await response.json();
-        filteredData = [...allData];
-        renderTable();
-      } catch (error) {
-        totalBadge.textContent = '0 Istilah';
-        tableBody.innerHTML = `<tr><td colspan="3" class="empty">Gagal memuat database (<code>data.json</code>). Pastikan file <code>data.json</code> sudah dibuat di repository.</td></tr>`;
-      }
-    }
-
-    function escapeHtml(text) {
-      const div = document.createElement('div');
-      div.textContent = text || '';
-      return div.innerHTML;
-    }
-
-    function renderTable() {
-      const total = filteredData.length;
-      totalBadge.textContent = `${total} Istilah`;
-
-      if (total === 0) {
-        tableBody.innerHTML = `<tr><td colspan="3" class="empty">Tidak ada kosakata yang cocok dengan pencarian Anda.</td></tr>`;
-        paginationBar.style.display = 'none';
-        return;
-      }
-
-      const totalPages = Math.ceil(total / rowsPerPage);
-      if (currentPage > totalPages) currentPage = totalPages;
-
-      const start = (currentPage - 1) * rowsPerPage;
-      const pageItems = filteredData.slice(start, start + rowsPerPage);
-
-      tableBody.innerHTML = pageItems.map(item => `
-        <tr>
-          <td class="indo-col">${escapeHtml(item.indonesia)}</td>
-          <td class="jp-col">
-            <div class="jp-wrap">
-              <span class="jp-text">${escapeHtml(item.jepang)}</span>
-              <button type="button" class="copy-btn" onclick="copyText(this, '${escapeHtml(item.jepang).replace(/'/g, "\\'")}')" title="Salin teks Jepang">
-                <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              </button>
