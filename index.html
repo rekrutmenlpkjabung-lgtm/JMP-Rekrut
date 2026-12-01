@@ -381,3 +381,6 @@ clearSearch.addEventListener('click', () => { searchInput.value = ''; applyFilte
 prevBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderTable(); } });
 nextBtn.addEventListener('click', () => { if (currentPage < Math.ceil(filteredData.length / rowsPerPage)) { currentPage++; renderTable(); } });
 initData();
+  </script>
+</body>
+</html>
